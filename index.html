@@ -335,7 +335,7 @@ post:{say:'Off the post!',go:async()=>{await wiggle()}}};
 /* a full 360 degree turn: the picture changes at the moment it is edge-on */
 const who=$('who'),faces=[...who.querySelectorAll('img')];let mood=0,wish=0,turning=false;
 const turn=()=>{if(turning||mood===wish)return;const to=wish;if(calm.matches){faces.forEach((f,i)=>f.hidden=i!==to);mood=to;return}
-turning=true;let t0=performance.now(),now=mood;const ms=to?920:600,dir=to?1:-1;const f=n=>{const q=Math.min((n-t0)/ms,1),e=q<.5?4*q**3:1-(-2*q+2)**3/2,a=e*360,v=a<90?a:a<270?a-180:a-360,lift=Math.sin(Math.PI*q),want=a<90?mood:to;
+turning=true;let t0=performance.now(),now=mood;const ms=700,dir=to?1:-1;const f=n=>{const q=Math.min((n-t0)/ms,1),e=q<.5?4*q**3:1-(-2*q+2)**3/2,a=e*360,v=a<90?a:a<270?a-180:a-360,lift=Math.sin(Math.PI*q),want=a<90?mood:to;
 if(want!==now){now=want;faces.forEach((x,i)=>x.hidden=i!==now)}
 who.style.transform=`perspective(${me.offsetWidth*2.6}px) translateY(${(-lift*1.4).toFixed(2)}%) rotateY(${(v*dir).toFixed(2)}deg) scale(${(1-lift*.05).toFixed(3)})`;
 if(q<1)return requestAnimationFrame(f);who.style.transform='';mood=to;turning=false;turn()};requestAnimationFrame(f)};
@@ -348,7 +348,7 @@ const confetti=(x,y)=>{const q=Math.min(devicePixelRatio||1,2),R=(a,b)=>a+Math.r
 for(let i=0;i<70;i++){const a=R(-2.900,-.900),v=F*R(.3,1.1);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:R(4,9),r:R(0,6),vr:R(-10,10),t:R(0,6),c:['#ffd21f','#fff','#46a6ff','#1c5cff'][i%4],l:R(.9,1.6)})}
 let last=performance.now(),k=0;cancelAnimationFrame(fraf);const step=n=>{const dt=Math.min((n-last)/1000,.05);last=n;k+=dt;fg.clearRect(0,0,cv.clientWidth,cv.clientHeight);let on=0;for(const p of bits){const z=1-k/p.l;if(z<=0)continue;on=1;p.vx*=Math.exp(-dt*1.4);p.vy=p.vy*Math.exp(-dt*1.4)+F*1.5*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.t+=9*dt;fg.save();fg.globalAlpha=Math.min(1,z*2.5);fg.translate(p.x,p.y);fg.rotate(p.r);fg.scale(1,Math.cos(p.t));fg.fillStyle=p.c;fg.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);fg.restore()}if(on)fraf=requestAnimationFrame(step)};fraf=requestAnimationFrame(step)};
 const tally=()=>`${goals} ${goals===1?'goal':'goals'} from ${shots} ${shots===1?'shot':'shots'}. Again?`;
-const cheer=()=>{goals++;const w='G'+'O'.repeat(Math.min(4+goals,11))+'AL!';kick.style.visibility='hidden';yes.innerHTML='';yes.setAttribute('aria-label',w);yes.style.fontSize='64px';
+const cheer=()=>{goals++;face(1);setTimeout(()=>face(0),calm.matches?1000:1700); /* turn 0.7 s, smile 1 s, turn back */const w='G'+'O'.repeat(Math.min(4+goals,11))+'AL!';kick.style.visibility='hidden';yes.innerHTML='';yes.setAttribute('aria-label',w);yes.style.fontSize='64px';
 for(const c of w){const s=document.createElement('span');s.textContent=c;s.style.display='inline-block';yes.append(s)}
 const sum=[...yes.children].reduce((a,s)=>a+s.offsetWidth,0),room=Math.min(yes.clientWidth||innerWidth,620)*.86;yes.style.fontSize=Math.min(64*room/sum,96)+'px';
 if(!calm.matches){[...yes.children].forEach((s,i)=>s.animate([{transform:'translateY(60%) scale(.2)',opacity:0},{transform:'translateY(-22%) scale(1.18)',opacity:1,offset:.45},{transform:'none',offset:.7},{transform:'translateY(-9%)',offset:.85},{transform:'none'}],{duration:620,delay:i*42,easing:'ease-out',fill:'backwards'}));
@@ -357,10 +357,10 @@ setTimeout(()=>{const end=()=>{yes.innerHTML='';kick.textContent=tally();kick.st
 /* one shot in six goes in: a shuffled bag of six holds exactly one goal */
 const respawn=()=>{flying=N.busy=false;N.run=0;put(...P.start);ball.animate([{opacity:0,translate:'0 -34px'},{opacity:1,translate:'0 0',offset:.6},{translate:'0 -8px',offset:.8},{translate:'0 0'}],{duration:460,easing:'ease-in'})};
 const shoot=()=>{if(flying||d.open)return;flying=true;shots++;face(0);ball.classList.remove('wait');const hit=deal(bag,[1,0,0,0,0,0]),kind=hit?null:deal(dbag,Object.keys(dodges)),sd=N.side;
-if(calm.matches){if(hit){put(N.x,N.y);return cheer()}face(1);kick.textContent=dodges[kind].say+' '+tally();flying=false;return}
+if(calm.matches){if(hit){put(N.x,N.y);return cheer()}kick.textContent=dodges[kind].say+' '+tally();flying=false;return}
 N.busy=true;N.r=0;const a=P.start,e=[N.x+(kind==='post'?-sd*.105:0),N.y+.02],c=[.5+sd*.31,.8];let t0=performance.now(),spin=0,moved=false,v=null,pos=a,age=0,lt=t0,said=false,done=false,over=false;
 const dur=600,finish=()=>{if(done&&over){kick.textContent=tally();respawn()}};
-const miss=()=>{face(1);kick.textContent=dodges[kind].say;kick.animate([{scale:.6},{scale:1.25,offset:.5},{scale:1}],{duration:320,easing:'ease-out'})};
+const miss=()=>{kick.textContent=dodges[kind].say;kick.animate([{scale:.6},{scale:1.25,offset:.5},{scale:1}],{duration:320,easing:'ease-out'})};
 const step=n=>{const dt=Math.min((n-lt)/1000,.05);lt=n;spin+=sd*13;
 if(!v){const q=Math.min((n-t0)/dur,1),o=1-q;pos=[o*o*a[0]+2*o*q*c[0]+q*q*e[0],o*o*a[1]+2*o*q*c[1]+q*q*e[1]];put(...pos,spin,1+.2*Math.sin(Math.PI*q));eyesOn(...pos);
 if(!hit&&!moved&&q>({run:.12,post:.97}[kind]||.5)){moved=true;dodges[kind].go().then(()=>nap(kind==='post'?500:120)).then(()=>{done=true;finish()})}
