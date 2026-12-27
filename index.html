@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;tou
 </head>
 <body>
 <style>
-main{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 14px;overflow:hidden}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 26px;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 52%,rgba(0,0,0,.12) 74%);mask-image:linear-gradient(#000 52%,rgba(0,0,0,.12) 74%)}
 #glow{position:absolute;left:50%;top:4.500svh;width:150vw;max-width:900px;height:46svh;transform:translateX(-50%);background:radial-gradient(ellipse 46% 56% at 50% 44%,rgba(28,92,255,.85),rgba(16,58,190,.4) 48%,transparent 74%);pointer-events:none}
 #me{position:absolute;top:4.500svh;left:0;right:0;margin:auto;height:clamp(200px,calc(95svh - 350px),50svh);aspect-ratio:1700/1827;transition:transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
@@ -47,15 +47,15 @@ h1{font-size:clamp(42px,12.500vw,60px);line-height:1;letter-spacing:-.035em;font
 
 <style>
 nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.go.hot{grid-column:1/-1}.go:not(.hot) .lid{grid-template-columns:24px minmax(0,1fr);padding-inline:14px;gap:11px}.go:not(.hot) .lid>svg:last-child{display:none}.go:not(.hot) .in{font-size:15px}
+.lid{grid-template-columns:24px minmax(0,1fr);padding-inline:14px;gap:11px}
 [role=link]{cursor:pointer}
 .go{--side:#a9b7d3;position:relative;display:block;border-radius:14px;background:var(--side);transition:transform .15s}
 .go:active{transform:translateY(3px) scale(.985)}
-.go.hot{--side:#0d389f}.go.navy{--side:#0b1a3b}.go.gone{visibility:hidden}
-.lid{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:74px;padding:10px 16px;border-radius:14px;background:#fff;color:#06070b;overflow:hidden;isolation:isolate;transform-origin:50% 0}
-.hot .lid{background:var(--hot);color:#fff}.navy .lid{background:#16305f;color:#fff}
+.go.hot{--side:#0d389f}.go.navy{--side:#0b1a3b}.go.sky{--side:#4a87c9}.go.gone{visibility:hidden}
+.lid{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:center;min-height:78px;padding:10px 14px;border-radius:14px;background:#fff;color:#06070b;overflow:hidden;isolation:isolate;transform-origin:50% 0}
+.hot .lid{background:var(--hot);color:#fff}.navy .lid{background:#16305f;color:#fff}.sky .lid{background:#8cc4ff}
 .lid::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:220%;aspect-ratio:1;border-radius:50%;background:#cfe0ff;transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.hot .lid::before{background:#0f47d6}.navy .lid::before{background:#21478a}
+.hot .lid::before{background:#0f47d6}.navy .lid::before{background:#21478a}.sky .lid::before{background:#b4d9ff}
 @media(hover:hover){.go:hover .lid::before{transform:translate(-50%,-50%) scale(1)}}
 .go b{display:block;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
 .go small{display:block;font-size:14px;line-height:1.35}
@@ -76,11 +76,11 @@ main{justify-content:center;padding:40px max(6vw,40px)}
 </style>
 <!-- LINKS: change the address, name or text here. data-s is the line shape: play, link, frame, dot. -->
 <nav aria-label="Main links">
-<a class="go hot" data-s="play" href="https://www.youtube.com/@arianjavaheri?sub_confirmation=1"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="5"/><path d="M12 10.500l6 3.500-6 3.500z" fill="currentColor"/></svg><span><b>YouTube</b><small>Science and business, in Persian</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
-<a class="go" data-s="link" href="https://www.linkedin.com/in/arian-javaheri-38a79921a"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="8" cy="14" r="5"/><circle cx="21" cy="14" r="4" fill="currentColor"/><path d="M13 14h4"/></svg><span><b>LinkedIn</b><small>My work</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
-<a class="go navy" data-s="frame" data-n="Instagram" href="https://www.instagram.com/jarianj1/"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6"/><circle cx="14" cy="14" r="4.500"/><circle cx="19" cy="9" r=".7"/></svg><span><b>Personal</b><small>@jarianj1</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
+<a class="go hot" data-s="play" href="https://www.youtube.com/@arianjavaheri?sub_confirmation=1"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="5"/><path d="M12 10.500l6 3.500-6 3.500z" fill="currentColor"/></svg><span><b>YouTube</b><small>In Persian</small></span></span></a>
+<a class="go sky" data-s="frame" data-n="Instagram" href="https://www.instagram.com/arian_javaherii/"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6"/><circle cx="14" cy="14" r="4.500"/><circle cx="19" cy="9" r=".7"/></svg><span><b>Instagram</b><small>Follow me</small></span></span></a>
+<a class="go" data-s="link" href="https://www.linkedin.com/in/arian-javaheri-38a79921a"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="8" cy="14" r="5"/><circle cx="21" cy="14" r="4" fill="currentColor"/><path d="M13 14h4"/></svg><span><b>LinkedIn</b><small>My work</small></span></span></a>
+<a class="go navy" data-s="dot" data-n="@jarianj1" href="https://www.instagram.com/jarianj1/"><span class="lid"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9.500" r="5"/><path d="M4.500 24.500c.6-6 4-8.500 9.500-8.500s8.900 2.500 9.500 8.500"/></svg><span><b>Personal</b><small>@jarianj1</small></span></span></a>
 </nav>
-<div class="more"><a data-s="dot" href="https://www.instagram.com/arian_javaherii/">Instagram @arian_javaherii</a></div>
 </div>
 </main>
 <style>
@@ -138,9 +138,9 @@ for(let j=0;j+3<q.length;j+=4){g.moveTo(q[j],q[j+1]);g.lineTo(q[j+2],q[j+3])}}}g
 const draw=t=>{fill(t);g.clearRect(0,0,W,H);const gap=S*.115;g.lineCap='round';g.lineWidth=1;g.strokeStyle='rgba(150,190,255,.36)';trace(calm.matches?gap/2:(t*5)%gap,gap,false);g.lineWidth=2.500;g.strokeStyle='#46a6ff';trace(0,1,true)};
 const links=[...document.querySelectorAll('[data-s]')];
 const set=(k,ms=0)=>{want=k;hold=performance.now()+ms;links.forEach(a=>a.classList.toggle('on',a.dataset.s===k))};
-const loop=['play','free','link','free','frame','free'];let step=0,last=0;
+const loop=['play','free','frame','free','link','free','dot','free'];let step=0,last=0;
 const tick=n=>{requestAnimationFrame(tick);if(document.hidden||n-last<30||(d.open&&!rip.length))return;const dt=Math.min((n-last)/1000,.1);last=n;
-if(n>hold){set(loop[step++%6],step%2?4200:2600)}
+if(n>hold){set(loop[step++%8],step%2?4200:2600)}
 const e=1-Math.exp(-dt*3.600);for(const k in w)w[k]+=((k===want?1:0)-w[k])*e;mouse.k+=(mouse.to-mouse.k)*e;
 for(let i=rip.length;i--;){rip[i].a+=dt*.75;if(rip[i].a>=1)rip.splice(i,1)}
 draw(n/1000)};
@@ -148,7 +148,7 @@ new ResizeObserver(()=>{size();if(calm.matches)draw(0)}).observe(cv);size();
 const show=a=>{if(!calm.matches)return set(a.dataset.s,1e9);for(const k in w)w[k]=k===a.dataset.s?1:0;draw(0)};
 const rest=()=>{if(!calm.matches)return set('free',1800);for(const k in w)w[k]=k==='free'?1:0;draw(0)};
 for(const a of links){a.addEventListener('pointerenter',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-r.left+'px');a.style.setProperty('--y',e.clientY-r.top+'px');show(a)});a.addEventListener('pointerleave',rest);a.addEventListener('focus',()=>a.matches(':focus-visible')&&show(a));a.addEventListener('blur',rest)}
-/* 100 thoughts: play = YouTube box, link = LinkedIn box, frame = personal box */
+/* 100 thoughts: play = YouTube, frame = Instagram, link = LinkedIn, dot = personal */
 const says={
 "play": [
 "Ten minutes of real attention beats two hours of half listening.",
@@ -175,7 +175,9 @@ const says={
 "One honest hour today is enough.",
 "Every skill looks like magic until you practise it.",
 "Change your mind when the facts change. That is strength.",
-"The best time to be curious is before you need the answer.",
+"The best time to be curious is before you need the answer."
+],
+"frame": [
 "You will forget some of it. Learn it anyway.",
 "Boring practice makes exciting results.",
 "Put the phone down after this one and try the idea.",
@@ -184,7 +186,23 @@ const says={
 "Learn it for yourself first. The rest will follow.",
 "Someone would love to know what you already know. Share it.",
 "Mistakes in practice are gifts. Collect a few today.",
-"Stay with the problem five minutes longer."
+"Stay with the problem five minutes longer.",
+"Your background is not a gap. It is your angle.",
+"Start before the perfect moment. It is usually late.",
+"A clear no to one thing is a strong yes to another.",
+"Leave today a little more organised than you found it.",
+"Nobody has it all figured out. They just keep going.",
+"Hard days count double. You showed up.",
+"What you repeat matters more than what you announce.",
+"Think big, then do the smallest useful piece.",
+"Tell someone the nice thing you are thinking about them.",
+"Tired is not the same as weak.",
+"Your calm is worth more than being right.",
+"Make today easy to remember. Do one small new thing.",
+"Whatever it is, you do not have to carry it alone.",
+"You are somebody's good news.",
+"Take the photo, then enjoy the moment without the phone.",
+"Smile. You found this page, and I am glad you did."
 ],
 "link": [
 "Do the one task you keep moving to tomorrow. Then enjoy your day.",
@@ -211,17 +229,9 @@ const says={
 "You can be proud of your progress and still want more.",
 "Ask for help early. It is faster, and people like to be asked.",
 "Not every opportunity is yours. The good ones are enough.",
-"Do it well, even when nobody is checking.",
-"Your background is not a gap. It is your angle.",
-"Start before the perfect moment. It is usually late.",
-"A clear no to one thing is a strong yes to another.",
-"Leave today a little more organised than you found it.",
-"Nobody has it all figured out. They just keep going.",
-"Hard days count double. You showed up.",
-"What you repeat matters more than what you announce.",
-"Think big, then do the smallest useful piece."
+"Do it well, even when nobody is checking."
 ],
-"frame": [
+"dot": [
 "Drink some water, drop your shoulders and take one slow breath.",
 "You have survived every hard day so far.",
 "Call someone you love. It takes two minutes.",
@@ -246,15 +256,7 @@ const says={
 "Forgive yourself for yesterday. You have today to spend.",
 "Keep a promise to yourself today, even a tiny one.",
 "Home can be a person, a place or a cup of tea.",
-"You do not owe everyone an answer right now.",
-"Tell someone the nice thing you are thinking about them.",
-"Tired is not the same as weak.",
-"Your calm is worth more than being right.",
-"Make today easy to remember. Do one small new thing.",
-"Whatever it is, you do not have to carry it alone.",
-"You are somebody's good news.",
-"Take the photo, then enjoy the moment without the phone.",
-"Smile. You found this page, and I am glad you did."
+"You do not owe everyone an answer right now."
 ]
 };
 const $=i=>document.getElementById(i),d=$('d'),fly=$('fly'),card=$('card'),bc=$('burst'),bg=bc.getContext('2d'),boxes=[...document.querySelectorAll('.go')];
@@ -262,11 +264,11 @@ let cur=null,run=0,left=false,hid=false,lost=false;
 const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 /* a shuffled deck per box, so nothing repeats until all were seen */
 const decks={};
-const draw1=k=>{let q=decks[k]||mem.get('deck-'+k);if(!Array.isArray(q)||!q.length||q.some(i=>!says[k][i])){q=says[k].map((_,i)=>i);for(let i=q.length;--i;){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}}const i=q.pop();decks[k]=q;mem.set('deck-'+k,q);return says[k][i]};
+const draw1=k=>{let q=decks[k]||mem.get('deck2-'+k);if(!Array.isArray(q)||!q.length||q.some(i=>!says[k][i])){q=says[k].map((_,i)=>i);for(let i=q.length;--i;){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}}const i=q.pop();decks[k]=q;mem.set('deck2-'+k,q);return says[k][i]};
 const speak=s=>{$('say').setAttribute('aria-label',s);$('say').innerHTML='';s.split(' ').forEach((w,i)=>{const e=document.createElement('span');e.textContent=w;$('say').append(e,' ');if(!calm.matches)e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:120+i*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})};
 const showCard=(a,back)=>{cur=a;if(!d.open)d.showModal();fly.hidden=true;const n=a.dataset.n||a.querySelector('b').textContent;card.classList.toggle('ready',!back);$('say').hidden=!back;$('hi').textContent=back?'Welcome back. A thought for your day:':'Tap anywhere to continue';$('open').href=a.url;$('open').textContent=(back?'Open again: ':'Open ')+n;card.hidden=false;if(back)speak(draw1(a.dataset.s));else if(!calm.matches)$('open').animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'none'}],{duration:420,easing:'ease-out'});(back?$('bye'):$('open')).focus({preventScroll:true})};
 let parts=[],ring=null,braf=0;
-const cols={play:['#1c5cff','#4d86ff','#0d389f','#8fc6ff'],link:['#fff','#dfe8fb','#a9b7d3','#8fc6ff'],frame:['#16305f','#2b5199','#0b1a3b','#8fc6ff']};
+const cols={play:['#1c5cff','#4d86ff','#0d389f','#8fc6ff'],link:['#fff','#dfe8fb','#a9b7d3','#8fc6ff'],frame:['#8cc4ff','#cfe6ff','#4a87c9','#fff'],dot:['#16305f','#2b5199','#0b1a3b','#8fc6ff']};
 const boom=(x,y,w,h,k)=>{const q=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;bc.width=W*q;bc.height=H*q;bg.setTransform(q,0,0,q,0,0);const R=(a,b)=>a+Math.random()*(b-a),P=Math.min(W,900)*1.25;parts=[];
 for(let i=0;i<10;i++)for(let j=0;j<5;j++){const px=(i+.5)/10-.5,py=(j+.5)/5-.5,a=Math.atan2(py*h*1.8,px*w)+R(-.5,.5),v=P*R(.35,1.15);parts.push({x:x+px*w,y:y+py*h,vx:Math.cos(a)*v,vy:Math.sin(a)*v-P*.28,w:w/10*R(.7,1.5),h:h/5*R(.7,1.5),r:R(0,6),vr:R(-9,9),t:R(0,6),vt:R(6,16),c:cols[k][Math.random()*3|0],l:R(.9,1.5)})}
 for(let i=0;i<44;i++){const a=R(0,6.283),v=P*R(.5,1.9);parts.push({s:1,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:i%3?'#7cc4ff':'#fff',l:R(.35,.8)})}
